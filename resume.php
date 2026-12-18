@@ -1,0 +1,7 @@
+<?php require_once 'config.php'; $site=db()->query("SELECT * FROM site_content WHERE id=1")->fetch(); ?>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Resume</title><link rel="stylesheet" href="assets/css/style.css?v=public-header-no-brand"></head><body>
+<?php include 'includes/nav.php'; ?><main class="container page"><p class="eyebrow">EXPERIENCE & EDUCATION</p><h1>My Resume</h1><div class="content-panel"><h2><?=e($site['full_name'])?></h2><p><?=e($site['headline'])?></p><p><a href="mailto:<?=e($site['email'])?>"><?=e($site['email'])?></a> · <?=e($site['phone'])?> · <?=e($site['location'])?></p>
+<h3>Education</h3><p><strong>Bachelor of Science in Entertainment and Multimedia Computing</strong><br>Major in Animation Technology<br>State University of Northern Negros</p>
+<h3>Skills</h3><p>2D Animation · 3D Modeling · Blender · Adobe Photoshop · Adobe Illustrator · Adobe Animate · Storyboarding · Graphic Design</p>
+<?php if($site['resume_file']): ?><a class="button" href="assets/uploads/<?=e($site['resume_file'])?>" target="_blank">View / Download Resume</a><?php else: ?><p class="muted">Upload a PDF in the admin dashboard to add a downloadable resume.</p><?php endif; ?></div></main>
+<?php include 'includes/footer.php'; ?><script src="assets/js/script.js"></script></body></html>
