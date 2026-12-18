@@ -1,21 +1,4 @@
-<?php
-require_once 'config.php';
-$site = db()->query("SELECT * FROM site_content WHERE id=1")->fetch();
-$projects = db()->query("SELECT * FROM projects ORDER BY created_at DESC LIMIT 6")->fetchAll();
-?>
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?=e($site['full_name'])?> | Portfolio</title><link rel="stylesheet" href="assets/css/style.css?v=public-header-no-brand"></head><body>
-<?php include 'includes/nav.php'; ?>
-<main>
-<section class="hero"><div class="container hero-layout"><div class="hero-copy"><p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
-<h1><?=e($site['full_name'])?></h1><h2><?=e($site['headline'])?></h2>
-<p>Creative ideas brought to life through design, animation, and multimedia.</p>
-<a class="button" href="projects.php">View My Work</a> <a class="button outline" href="contact.php">Contact Me</a></div>
-<figure class="hero-portrait"><img src="assets/uploads/hero-portrait.jpg" alt="Portrait of <?=e($site['full_name'])?>"></figure></div></section>
-<section class="section container"><div class="section-heading"><p class="eyebrow">FEATURED WORK</p><h2>Selected Projects</h2></div>
-<div class="grid"><?php foreach($projects as $p): ?><article class="card">
-<?php if($p['video']): ?><video controls preload="metadata" playsinline aria-label="<?=e($p['title'])?> video"><source src="assets/uploads/<?=e($p['video'])?>" type="video/mp4">Your browser does not support embedded videos.</video><?php elseif($p['image']): ?><button class="gallery-trigger" type="button" data-gallery-trigger data-gallery-source="assets/uploads/<?=e($p['image'])?>" data-gallery-title="<?=e($p['title'])?>" data-gallery-description="<?=e($p['description'])?>" aria-label="View <?=e($p['title'])?> in slideshow"><img src="assets/uploads/<?=e($p['image'])?>" alt="<?=e($p['title'])?>"><span class="gallery-trigger-label">View image</span></button><?php endif; ?>
-<div class="card-body"><small><?=e($p['category'])?></small><h3><?=e($p['title'])?></h3><p><?=e(mb_strimwidth($p['description'] ?? '',0,130,'...'))?></p></div></article><?php endforeach; ?>
-<?php if(!$projects): ?><p class="muted">Your projects will appear here after you add them in the admin panel.</p><?php endif; ?></div>
-<a class="text-link" href="projects.php">See all projects →</a></section></main><?php include 'includes/project-gallery.php'; ?>
-<?php include 'includes/footer.php'; ?><script src="assets/js/script.js?v=homepage-portrait"></script></body></html>
+<?php require_once '../config.php'; require_admin(); $count=db()->query("SELECT COUNT(*) FROM projects")->fetchColumn();$messages=db()->query("SELECT COUNT(*) FROM messages")->fetchColumn();$items=db()->query("SELECT * FROM projects ORDER BY created_at DESC")->fetchAll(); ?>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Dashboard</title><link rel="stylesheet" href="../assets/css/style.css"></head><body>
+<header class="topbar"><div class="container nav"><a class="brand" href="../index.php">JPP<span>.</span> Admin</a><nav><a href="index.php">Dashboard</a><a href="projects.php">Projects</a><a href="messages.php">Messages (<?=e($messages)?>)</a><a href="settings.php">Settings</a><a href="logout.php">Logout</a></nav></div></header>
+<main class="container page"><p class="eyebrow">CONTROL PANEL</p><h1>Dashboard</h1><div class="stats"><div class="content-panel"><h2><?=e($count)?></h2><p>Projects</p></div><div class="content-panel"><h2><?=e($messages)?></h2><p>Messages</p></div></div><div class="section-heading"><h2>Recent Projects</h2><a class="button" href="projects.php">Manage Projects</a></div><div class="table-wrap"><table><tr><th>Title</th><th>Category</th><th>Date Added</th></tr><?php foreach($items as $it):?><tr><td><?=e($it['title'])?></td><td><?=e($it['category'])?></td><td><?=e($it['created_at'])?></td></tr><?php endforeach;?></table></div></main><script src="../assets/js/script.js"></script></body></html>

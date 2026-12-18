@@ -1,0 +1,2 @@
+<header class="topbar"><div class="container nav nav-brandless">
+<nav><a href="index.php">Home</a><a href="about.php">About Me</a><a href="projects.php">Project Work</a><a href="resume.php">Resume</a><a href="contact.php">Contact Me</a></nav></div></header>

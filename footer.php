@@ -1,0 +1,1 @@
+<footer><div class="container"><p>© <?=date('Y')?> <?=e($site['full_name'] ?? 'Portfolio')?>. All rights reserved.</p><a href="admin/login.php">Admin</a></div></footer>
